@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="reasoning_effort">medium</string>
+    <string name="host_url">ws://192.168.29.121:8788/phone</string>
+    <string name="codex_default_model"></string>
+    <boolean name="pet_enabled" value="true" />
+    <boolean name="allow_insecure_trusted_overlay" value="false" />
+    <string name="system_prompt">You're accessed via host agent client app on the user's Android phone.&#10;&#10;If the user requests you take some action on their android phone, use android-phone MCP tools (if available) to complete the task.&#10;&#10;Keep status and final responses concise without leaving important details out.</string>
+    <int name="local_context_tokens" value="4096" />
+    <boolean name="opencode_harness_enabled" value="true" />
+    <string name="active_send_mode">steer</string>
+    <string name="local_model_path"></string>
+    <string name="codex_workspace_path"></string>
+    <string name="devin_default_model"></string>
+    <string name="devin_workspace_path"></string>
+    <string name="device_id">openclaw-agent</string>
+    <string name="openclaw_default_model"></string>
+    <boolean name="devin_harness_enabled" value="true" />
+    <string name="pi_default_model"></string>
+    <string name="opencode_workspace_path"></string>
+    <string name="model">gpt-5.5</string>
+    <string name="hermes_default_model"></string>
+    <string name="opencode_default_model"></string>
+    <string name="host_url_candidates">ws://127.0.0.1:8788/phone,ws://192.168.29.121:8788/phone</string>
+    <string name="token">dd51f2f002dd0000ab2ccf182d11b8f8051691bda71bfdfef1c534fb99e0ed93</string>
+    <string name="openai_api_key">YOUR_OPENAI_API_KEY</string>
+    <boolean name="local_developer_tools_enabled" value="true" />
+    <string name="local_model_backend">cpu</string>
+    <boolean name="experimental_local_models_enabled" value="true" />
+    <boolean name="pi_harness_enabled" value="true" />
+    <boolean name="openclaw_harness_enabled" value="true" />
+    <boolean name="codex_harness_enabled" value="true" />
+</map>
+

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "refactor/**"
+
+jobs:
+  pc:
+    name: PC check and tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pc
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pc/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: test -z "$(git ls-files ':(top)pc/src/generated/codex-app-server/**')"
+
+  android:
+    name: Android tests and lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - name: Verify llama.cpp submodule checkout
+        run: |
+          if [[ ! -f third_party/llama.cpp/CMakeLists.txt ]]; then
+            echo "::error::Pinned llama.cpp submodule is missing; verify the Android checkout initializes recursive submodules."
+            exit 1
+          fi
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.5.1
+      - run: gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug

@@ -1,0 +1,16 @@
+*.iml
+.gradle
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
+all_keys.txt
+.env
+node_modules/
+tests/
+scratch/
+test_*.js
+*.log

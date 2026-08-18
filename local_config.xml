@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="agent_mode">local_phone</string>
+    <string name="local_model_backend">cpu</string>
+    <string name="local_model_path"></string>
+    <string name="host_url">ws://192.168.29.121:8788/phone</string>
+    <string name="device_id">openclaw-agent</string>
+    <string name="token">dd51f2f002dd0000ab2ccf182d11b8f8051691bda71bfdfef1c534fb99e0ed93</string>
+    <string name="openai_api_key">YOUR_OPENAI_API_KEY</string>
+    <boolean name="experimental_local_models_enabled" value="true" />
+    <boolean name="local_developer_tools_enabled" value="true" />
+    <string name="model">gpt-5.5</string>
+    <string name="reasoning_effort">medium</string>
+    <string name="system_prompt">You're accessed via host agent client app on the user's Android phone.&#10;&#10;If the user requests you take some action on their android phone, use android-phone MCP tools (if available) to complete the task.&#10;&#10;Keep status and final responses concise without leaving important details out.</string>
+</map>

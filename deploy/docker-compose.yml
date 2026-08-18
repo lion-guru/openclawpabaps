@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.1-apache
+    container_name: apsdreamhome_web
+    volumes:
+      - ./apsdreamhome:/var/www/html
+    ports:
+      - "80:80"
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_USER=aps_user
+      - MYSQL_PASSWORD=aps_pass
+      - MYSQL_DATABASE=apsdreamhome
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: apsdreamhome_db
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_pass
+      - MYSQL_DATABASE=apsdreamhome
+      - MYSQL_USER=aps_user
+      - MYSQL_PASSWORD=aps_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+
+  ai_bridge:
+    image: node:18-alpine
+    container_name: ai_bridge
+    working_dir: /app
+    volumes:
+      - ./bridge:/app
+    command: sh -c "npm install && node ai_bridge_v3.js"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  db_data:
